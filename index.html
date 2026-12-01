@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruby Jennings — Cornell Dyson student studying Applied Economics and Management. Explore her experience, education and skills.">
+  <meta name="theme-color" content="#d8e1e9">
+  <title>Ruby Jennings | Cornell Dyson Student</title>
+  <style>
+    :root {
+      --powder: #c5d5ea; --steel: #759eb8; --blue: #7392b7;
+      --mist: #b3c5d7; --pale: #d8e1e9;
+      --ink: #172d43; --muted: #43586b; --paper: #f8fafc;
+      --white: #fff; --line: #d8e1e9; --nav-height: 76px;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--sticky-offset, var(--nav-height)) + 20px); }
+    body { margin: 0; font: 16px/1.65 var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #315c82; outline-offset: 4px; border-radius: 3px; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+    h3 { font-size: 1.12rem; line-height: 1.35; letter-spacing: -.015em; }
+    .wrap { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 10px 16px; background: white; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: #f8fafc; border-bottom: 1px solid var(--line); }
+    .nav { min-height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; font-size: .96rem; white-space: nowrap; }
+    .monogram { width: 36px; height: 36px; display: grid; place-items: center; background: var(--powder); border: 1px solid var(--mist); border-radius: 50%; font: 1rem var(--serif); }
+    .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; padding: 0; margin: 0; }
+    .nav-links a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--ink); text-decoration: underline; }
+    .nav-links .nav-contact { border: 1px solid var(--mist); border-radius: 6px; padding-inline: 16px; color: var(--ink); background: var(--pale); }
+    .hero { padding: 72px 0; background: linear-gradient(120deg, var(--pale), var(--powder)); border-bottom: 1px solid var(--mist); }
+    .hero-inner { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(36px, 7vw, 104px); }
+    .eyebrow { display: flex; align-items: center; gap: 9px; font-size: .74rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow::before { content: ''; width: 26px; height: 2px; background: var(--blue); flex-shrink: 0; }
+    .hero h1 { font-size: clamp(3.65rem, 7vw, 6.35rem); margin: 20px 0 14px; }
+    .hero h1 span { display: block; }
+    .role { font-size: clamp(1.15rem, 2.3vw, 1.45rem); font-weight: 600; letter-spacing: -.025em; }
+    .hero-description { color: var(--muted); max-width: 35ch; margin-top: 10px; font-size: 1.06rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--ink); border-radius: 6px; font-size: .9rem; font-weight: 650; text-decoration: none; background: var(--ink); color: white; transition: background .15s, color .15s; }
+    .button:hover { background: #31506b; }
+    .button.secondary { color: var(--ink); background: transparent; border-color: #6d889e; }
+    .button.secondary:hover { background: #f8fafc; }
+    .arrow { width: 15px; height: 15px; flex: none; }
+    .portrait { margin: 0; width: 100%; max-width: 385px; justify-self: end; }
+    .photo-frame { padding: 10px; border: 1px solid #8aa5bd; border-radius: 180px 180px 12px 12px; background: rgba(255,255,255,.34); }
+    .photo-frame img, .photo-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 4/4.75; object-fit: cover; object-position: 50% 68%; border-radius: 170px 170px 6px 6px; background: var(--mist); }
+    .photo-placeholder { display: grid; place-items: center; font: 4rem var(--serif); color: var(--ink); }
+    .section { padding: 68px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 50px; align-items: start; }
+    .section-title h2 { font-size: clamp(2.05rem, 4vw, 2.8rem); margin-top: 12px; }
+    .about-text { font-size: 1.22rem; line-height: 1.7; max-width: 62ch; }
+    .about-text p + p { margin-top: 14px; font-size: 1rem; color: var(--muted); }
+    .experience-list { display: grid; gap: 14px; }
+    .entry { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--steel); border-radius: 7px; padding: 23px 25px; }
+    .entry-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+    .organization { font-size: .86rem; font-weight: 650; color: var(--muted); margin-top: 4px; }
+    .meta { color: var(--muted); font-size: .81rem; text-align: right; flex-shrink: 0; line-height: 1.5; }
+    .meta span { display: block; }
+    .entry ul { margin: 15px 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .94rem; }
+    .entry li + li { margin-top: 6px; }
+    .entry li::marker { color: #526f8b; }
+    .subheading { font-size: .77rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 750; margin: 15px 0 1px; }
+    .education-list { display: grid; gap: 14px; }
+    .education-card { background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding: 24px 25px; }
+    .education-card p { color: var(--muted); font-size: .94rem; margin-top: 10px; }
+    .education-card .coursework { padding-top: 12px; border-top: 1px solid var(--line); font-size: .87rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .tags li { padding: 9px 15px; border: 1px solid var(--mist); border-radius: 6px; background: var(--pale); font-size: .88rem; font-weight: 600; }
+    .tags li { display: flex; flex-direction: column; justify-content: center; }
+    .tags .skill-detail { display: block; font-size: .78rem; font-weight: 400; color: var(--muted); margin-top: 3px; }
+    .credential { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
+    .credential h3 { font-size: 1rem; }
+    .credential p { font-size: .9rem; color: var(--muted); margin-top: 3px; }
+    .contact { background: var(--pale); }
+    .contact-copy { color: var(--muted); font-size: 1.05rem; margin-bottom: 22px; }
+    .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .contact-link { min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--white); padding: 18px; border: 1px solid var(--mist); border-radius: 7px; text-decoration: none; }
+    .contact-link:hover { background: #f0f5fa; }
+    .contact-link span { min-width: 0; display: block; }
+    .contact-label { font-size: .75rem; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-value { font-size: .89rem; font-weight: 650; overflow-wrap: anywhere; margin-top: 4px; }
+    footer { background: var(--paper); }
+    .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .83rem; color: var(--muted); }
+    .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+    @media (max-width: 820px) {
+      .wrap { width: calc(100% - 44px); }
+      .nav-links { gap: 16px; }
+      .hero { padding: 54px 0; }
+      .hero-inner { gap: 30px; }
+      .section-grid { grid-template-columns: 180px minmax(0,1fr); gap: 25px; }
+      .contact-links { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      :root { --nav-height: 104px; }
+      .wrap { width: calc(100% - 36px); }
+      .nav { flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; padding: 8px 0 3px; }
+      .brand { align-self: flex-start; min-height: 42px; }
+      .monogram { width: 32px; height: 32px; }
+      .nav-links { justify-content: space-between; gap: 4px; }
+      .nav-links a { font-size: .78rem; min-height: 44px; }
+      .nav-links .nav-contact { background: transparent; padding-inline: 0; border: none; }
+      .hero { padding: 36px 0 40px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: clamp(3.1rem, 12vw, 4.6rem); margin: 15px 0 12px; }
+      .hero h1 span { display: inline; }
+      .portrait { justify-self: center; width: min(82%, 320px); }
+      .photo-frame img, .photo-placeholder { aspect-ratio: 4/4.4; }
+      .section { padding: 42px 0; }
+      .section-grid { grid-template-columns: 1fr; gap: 22px; }
+      .section-title h2 { margin-top: 7px; }
+      .about-text { font-size: 1.13rem; }
+      .entry, .education-card { padding: 17px 16px; }
+      .entry-top { flex-direction: column; gap: 7px; }
+      .meta { text-align: left; }
+      .meta span { display: inline; }
+      .meta span + span::before { content: ' · '; }
+      .entry ul { margin-top: 12px; }
+      .footer-inner { min-height: 70px; }
+    }
+    @media (max-width: 350px) { .wrap { width: calc(100% - 28px); } .nav-links a { font-size: .72rem; } .button { padding-inline: 15px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="monogram" aria-hidden="true">RJ</span> Ruby Jennings</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Class of 2030</p>
+          <h1 id="hero-title"><span>Ruby</span> <span>Jennings</span></h1>
+          <p class="role">Student at Cornell Dyson</p>
+          <p class="hero-description">Applied Economics and Management</p>
+          <div class="actions">
+            <a class="button" href="#experience">Explore my experience <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="button secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <div class="photo-frame"><img src="profile.jpg" alt="Portrait of Ruby Jennings" width="1357" height="2048" fetchpriority="high"></div>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap section-grid">
+        <div class="section-title"><p class="eyebrow">01 / Introduction</p><h2 id="about-title">About me</h2></div>
+        <div class="about-text"><p>Hi! I’m a freshman at Cornell studying Applied Economics and Management.</p><p>Before Cornell, I attended Phillips Exeter Academy. My experience includes legal research in Germany, childcare in Montréal, and student leadership at Exeter. Outside of academics, I enjoy hiking, concerts, running, and reading.</p></div>
+      </div>
+    </section>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap section-grid">
+        <div class="section-title"><p class="eyebrow">02 / Experience</p><h2 id="experience-title">Experience &amp; leadership</h2></div>
+        <div class="experience-list">
+          <article class="entry">
+            <div class="entry-top"><div><h3>Legal Intern</h3><p class="organization">GCIX Germany</p></div><p class="meta"><span>July–August 2025</span><span>Munich, Germany</span></p></div>
+            <ul><li>Researched and synthesized UK and French regulations for Legal Helix to support legal consulting work.</li><li>Evaluated GCIX’s website and presented recommendations to improve content, organization, and user experience.</li></ul>
+          </article>
+          <article class="entry">
+            <div class="entry-top"><div><h3>Caregiver</h3><p class="organization">Montessori Pointe-Claire</p></div><p class="meta"><span>Summers 2023–2026</span><span>Montréal, QC</span></p></div>
+            <ul><li>Supervised children ages 0–12 and led daily indoor and outdoor activities.</li><li>Managed daily routines and activities for groups of children while coordinating with staff and parents.</li></ul>
+          </article>
+          <h3 class="subheading">Leadership &amp; activities</h3>
+          <article class="entry">
+            <div class="entry-top"><div><h3>Selected Participant</h3><p class="organization">Cornell Johnson Finance Career Catalyst Program</p></div><p class="meta"><span>Fall 2026</span><span>Ithaca, NY</span></p></div>
+            <ul><li>Selected for a seven-week professional development program focused on careers in finance.</li><li>Participating in technical interview preparation and industry-focused sessions with professional and peer coaches.</li></ul>
+          </article>
+          <article class="entry">
+            <div class="entry-top"><div><h3>Head Dorm Proctor</h3><p class="organization">Phillips Exeter Academy</p></div><p class="meta"><span>2025–2026</span><span>Exeter, NH</span></p></div>
+            <ul><li>Selected by dorm faculty to serve as Head Proctor and help oversee a residential community of students.</li><li>Supported younger students with dorm life, school expectations, and interpersonal concerns while serving as a liaison between students and faculty.</li></ul>
+          </article>
+          <article class="entry">
+            <div class="entry-top"><div><h3>Head Environmental Proctor</h3><p class="organization">Phillips Exeter Academy</p></div><p class="meta"><span>2025–2026</span><span>Exeter, NH</span></p></div>
+            <ul><li>Supervised environmental initiatives designed to increase sustainability awareness across the school community.</li><li>Co-led a three-week campus-wide dorm energy-reduction competition, coordinating environmental proctors and student participation across residential houses.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap section-grid">
+        <div class="section-title"><p class="eyebrow">03 / Academics</p><h2 id="education-title">Education</h2></div>
+        <div class="education-list">
+          <article class="education-card">
+            <div class="entry-top"><div><h3>Cornell University</h3><div class="organization">SC Johnson College of Business<br>The Charles H. Dyson School of Applied Economics and Management</div></div><p class="meta"><span>Expected May 2030</span><span>Ithaca, NY</span></p></div>
+            <p>Candidate for Bachelor of Science in Applied Economics and Management</p><p class="coursework"><strong>Relevant coursework:</strong> Business Management and Organization · Excel Spreadsheet Modeling</p>
+          </article>
+          <article class="education-card">
+            <div class="entry-top"><div><h3>Phillips Exeter Academy</h3></div><p class="meta"><span>Graduated 2026</span><span>Exeter, NH</span></p></div>
+            <p>GPA: 10.76/11 · Cum Laude Society</p><p class="coursework"><strong>Relevant coursework:</strong> Financial Mathematics · Microeconomics · Macroeconomics</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap section-grid">
+        <div class="section-title"><p class="eyebrow">04 / Capabilities</p><h2 id="skills-title">Skills</h2></div>
+        <div>
+          <ul class="tags" aria-label="Skills and languages"><li>Microsoft Excel<span class="skill-detail">Spreadsheet modeling, PivotTables, INDEX/MATCH, IF statements</span></li><li>French · Fluent</li><li>Russian · Elementary</li></ul>
+          <div class="credential"><p class="eyebrow">Certification</p><h3>Introduction to Financial Accounting</h3><p>University of Pennsylvania / Wharton Online via Coursera</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap section-grid">
+        <div class="section-title"><p class="eyebrow">05 / Connect</p><h2 id="contact-title">Get in touch</h2></div>
+        <div><p class="contact-copy">Feel free to reach out by email or connect with me on LinkedIn.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:rgj35@cornell.edu"><span><span class="contact-label">Email</span><span class="contact-value">rgj35@cornell.edu</span></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/rubyjennings" target="_blank" rel="noopener noreferrer" aria-label="Ruby Jennings on LinkedIn (opens in a new tab)"><span><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/rubyjennings</span></span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 Ruby Jennings</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    (() => {
+      const photo = document.querySelector('.photo-frame img');
+      const fallback = () => {
+        if (!photo.isConnected) return;
+        const placeholder = document.createElement('div');
+        placeholder.className = 'photo-placeholder';
+        placeholder.setAttribute('role', 'img');
+        placeholder.setAttribute('aria-label', 'Ruby Jennings portrait placeholder');
+        placeholder.textContent = 'RJ';
+        photo.replaceWith(placeholder);
+      };
+      photo.addEventListener('error', fallback);
+      if (photo.complete && !photo.naturalWidth) fallback();
+      const header = document.querySelector('.site-header');
+      const links = [...document.querySelectorAll('.nav-links a')];
+      const sections = [...document.querySelectorAll('main > section')];
+      const setHeaderHeight = () => document.documentElement.style.setProperty('--sticky-offset', `${header.offsetHeight}px`);
+      const updateNav = () => {
+        const offset = header.offsetHeight + 36;
+        let current = 'home';
+        for (const section of sections) if (section.getBoundingClientRect().top <= offset) current = section.id;
+        if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) current = 'contact';
+        for (const link of links) {
+          if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      };
+      const refresh = () => { setHeaderHeight(); updateNav(); };
+      if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(header);
+      window.addEventListener('resize', refresh);
+      window.addEventListener('scroll', updateNav, {passive: true});
+      refresh();
+    })();
+  </script>
+</body>
+</html>
